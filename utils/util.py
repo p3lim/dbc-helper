@@ -10,6 +10,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 build = os.environ.get('DBC_BUILD')
+interface = int(os.environ.get('DBC_INTERFACE'))
 flavor = os.environ.get('INPUT_FLAVOR')
 classic = os.environ.get('IS_CLASSIC', 'false') == 'true'
 

@@ -128,6 +128,13 @@ echo "DBC $product $latest_version"
 export INPUT_FLAVOR
 export IS_CLASSIC
 
+# export TOC interface for the util
+interface="${latest_version%.*}" # strip away build number
+if [[ "$interface" == 1.* ]] || [[ "$interface" == 3.* ]]; then
+  interface="${interface/./}" # strip away major-minor delimiter
+fi
+export DBC_INTERFACE="${interface//./0}" # replace delimiters with 0
+
 # expose our utility "library"
 export PYTHONPATH="${GITHUB_ACTION_PATH}/utils:${PYTHONPATH:-}"
 
